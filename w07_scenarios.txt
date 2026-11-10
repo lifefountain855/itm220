@@ -1,0 +1,105 @@
+Week 7 – Functions with Two-Table Joins
+For help understanding the database, use this diagram and read the table descriptions here.
+Each item presents a short request from management. Write one SQL query using the specified function or functions. Most scenarios also require one two-table INNER JOIN.
+Complete 10 of the 12 scenarios plus the Stretch Challenge at the end, for 11 total queries. Include the problem number with each solution.
+A) Numeric Functions
+1) Rounded film ratings by distributor
+Scenario: The curation team wants to feature highly rated, family-friendly films with listed distributors.
+Goal: List film ID, title, distributor name, IMDb score, and rounded IMDb score for qualifying films.
+FROM/JOIN: film JOIN distributor
+Hint for ON: film.distributor_id matches distributor.distributor_id.
+Filter: Rating is PG, G, or PG-13.
+Functions: ROUND()
+Suggested sort: Rounded score descending, then title.
+2) Hours and minutes for target runtimes
+Scenario: The programming team wants films between 95 and 145 minutes displayed with runtime also as hours and minutes in separate columns.
+Goal: List film ID, title, runtime, calculated hours, and calculated remaining minutes. For example:
+
+FROM: film
+Functions: FLOOR() and MOD()
+Suggested sort: Runtime descending.
+3) Receipt review with customer names
+Scenario: Finance wants paid purchases that round to $8 or $9 and needs the associated customer names when reviewing the receipts.
+Goal: List purchase ID, customer first name, customer last name, purchase total, rounded total, and status.
+FROM/JOIN: purchase JOIN customer
+Hint for ON: purchase.customer_id matches customer.customer_id.
+Filter: Rounded purchase total is 8 or 9 and status is PAID.
+Functions: ROUND()
+Suggested sort: Rounded total descending, then purchase date ascending.
+4) Annual subscription pricing by provider
+Scenario: Product wants active subscriptions with an annualized cost between $60 and $120 and needs to know which provider offers each plan.
+Goal: List subscription ID, provider name, plan name, monthly price, and calculated annual price.
+FROM/JOIN: subscription JOIN provider
+Hint for ON: subscription.provider_id matches provider.provider_id.
+Filter: Subscription status is active and annualized price is between $60 and $120.
+Functions: ROUND()
+Suggested sort: Annual price ascending.
+B) Date Functions
+The date scenarios progress from extracting part of a date to calculating new dates and measuring the difference between dates.
+5) Films released in the 2010s
+Scenario: Marketing wants films released during the 2010s and needs the distributor responsible for each film.
+Goal: List film ID, title, distributor name, release date, and release year.
+FROM/JOIN: film JOIN distributor
+Hint for ON: film.distributor_id matches distributor.distributor_id.
+Filter: Release year is between 2010 and 2019.
+Functions: YEAR()
+Suggested sort: Release date ascending, then title.
+6) Current-year purchases by customer
+Scenario: Finance wants purchases from the current calendar year with the names of the customers who made them.
+Goal: List purchase ID, customer first name, customer last name, purchase date, and purchase total.
+FROM/JOIN: purchase JOIN customer
+Hint for ON: purchase.customer_id matches customer.customer_id.
+Filter: The year of the purchase date matches the year of the current date.
+Functions: YEAR() and CURDATE()
+Suggested sort: Purchase date ascending.
+7) Historical subscription expiration watch
+Scenario: The success team is reviewing subscriptions that ended during the 30-day period beginning June 1, 2025. The team also needs the provider associated with each subscription. 
+Goal: List subscription ID, provider name, plan name, end date, and status.
+FROM/JOIN: subscription JOIN provider
+Hint for ON: subscription.provider_id matches provider.provider_id.
+Filter: End date is not null and falls between 2025-06-01 and the date 30 days after 2025-06-01.
+Functions: DATE_ADD()
+Suggested sort: End date ascending.
+8) Long rentals by customer
+Scenario: Operations wants completed, paid rentals lasting at least two days and needs to know which customer made each rental.
+Goal: List rental ID, customer first name, customer last name, rental date, return date, and calculated days out.
+FROM/JOIN: rental JOIN customer
+Hint for ON: rental.customer_id matches customer.customer_id.
+Filter: Return date and paid date are not null, and the rental lasted at least two days.
+Functions: DATEDIFF()
+Suggested sort: Days out descending.
+C) Character Functions
+9) Actor “son” spotlight
+Scenario: Editorial wants a display-ready list of actors whose last names end in son.
+Goal: List actor ID and the actor’s first and last names combined into one actor_name column.
+FROM: actor
+Filter: Last name ends with son. Use LIKE for this condition.
+Functions: CONCAT()
+Suggested sort: Last name, then first name.
+10) Email-domain audit with mailing address
+Scenario: Support is auditing customers who use the example.com email domain and wants their street addresses available for account follow-up.
+Goal: List customer ID, first name, last name, email, extracted email domain, and street address.
+FROM/JOIN: customer JOIN address
+Hint for ON: customer.address_id matches address.address_id.
+Filter: Extracted email domain equals example.com.
+Functions: SUBSTRING_INDEX()
+Suggested sort: Last name, then first name.
+11) Long titles beginning with A
+Scenario: Design needs longer film titles beginning with A for layout testing and needs the distributor name for follow-up.
+Goal: List film ID, title, distributor name, and title length.
+FROM/JOIN: film JOIN distributor
+Hint for ON: film.distributor_id matches distributor.distributor_id.
+Filter: Title begins with A and contains more than 12 characters.
+Functions: CHAR_LENGTH()
+Suggested sort: Title length descending, then title.
+12) Customer nameplate fit check
+Scenario: Operations wants customers whose combined first and last names contain more than 12 characters. Exclude customers with the last name Brown.
+Goal: List customer ID, combined full name, and calculated name length.
+FROM: customer
+Functions: CONCAT() and CHAR_LENGTH()
+Suggested sort: Name length descending, then full name.
+W07 Stretch — Even Money (1 point)
+Scenario: Finance is testing a round-dollar promo rule and wants to see which paid purchases would round to an even dollar amount.
+Goal: Show purchase ID, customer ID, purchase total, and the rounded total for PAID purchases where the rounded total is an even number—sorted by purchase total descending.
+Hint: Think about which function tells you whether a number is even.
+
