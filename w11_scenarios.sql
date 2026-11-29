@@ -70,7 +70,7 @@ WHERE i.film_id IN (SELECT film_id FROM film WHERE title LIKE 'Avengers%');
 
 
 /* 6) Films that are NOT offered by any provider in the customer’s library provider set (2 points)
-Scenario: A customer may own films from certain providers; we want to find films that are not available from any of those providers (content gap).
+Scenario: A customer may own films from certain providers - we want to find films that are not available from any of those providers (content gap).
  Goal: For a specific customer (pick one customer_id such as 103), list films that are not offered by any provider that customer has in customer_library.
  Use case: “We can’t stream this through your providers” notice / content gap analysis.
  Hint: Use a NOT IN subquery:
